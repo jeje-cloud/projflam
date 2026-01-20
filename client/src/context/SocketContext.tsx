@@ -19,7 +19,9 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
   const [lastError, setLastError] = useState<string | null>(null);
 
   useEffect(() => {
-    const newSocket = io('http://localhost:3001');
+    // In production (Vercel), this will be set. Locally, it falls back to 3001.
+    const serverUrl = import.meta.env.VITE_SERVER_URL || 'http://localhost:3001';
+    const newSocket = io(serverUrl);
     setSocket(newSocket);
 
     newSocket.on('connect', () => {
